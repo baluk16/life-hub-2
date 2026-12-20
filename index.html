@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1429"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Life Hub"><title>Life Hub — Personal OS</title><script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.4/lib/msal-browser.min.js"></script><script src="https://unpkg.com/lucide@latest"></script><style>:root{color-scheme:dark;--glass:.12;font-family:Inter,system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#091225;color:#f3f7ff}body:before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(ellipse at 10% 10%,#23536b,transparent 50%),radial-gradient(ellipse at 90% 25%,#514073,transparent 50%),radial-gradient(ellipse at 50% 95%,#165c59,transparent 50%);filter:blur(40px)}body[data-theme=midnight]:before{background:radial-gradient(ellipse at 25% 20%,#182e50,transparent 60%),#090d19}body[data-theme^=batik]:before{background:repeating-radial-gradient(circle at 20% 25%,#ffffff0b 0 2px,transparent 3px 32px),radial-gradient(ellipse at 20% 15%,var(--b1),transparent 55%),radial-gradient(ellipse at 80% 80%,var(--b2),transparent 55%)}body[data-theme=batik1]{--b1:#743c56;--b2:#255b70}body[data-theme=batik2]{--b1:#746028;--b2:#225c48}body[data-theme=batik3]{--b1:#5b367d;--b2:#804a37}.glass{background:rgba(255,255,255,var(--glass));border:1px solid #ffffff30;backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px)}.card{padding:19px;border-radius:24px;margin-bottom:15px}.btn{background:#ffffff1d;border:1px solid #ffffff30;border-radius:12px;padding:10px 13px;font-size:13px;color:#fff;cursor:pointer}.btn:active{transform:scale(.95)}.primary{background:linear-gradient(120deg,#83e3dc,#aab5ff);color:#0c1930;border:0;font-weight:700}.muted{color:#b6c5d9}.small{font-size:12px}.title{font-size:19px;font-weight:700;margin-bottom:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.actions{display:flex;flex-wrap:wrap;gap:7px}.metric{padding:13px;border-radius:16px;background:#ffffff16}.metric b{font-size:20px}label{display:block;font-size:12px;color:#d1d9e7;margin:10px 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid #ffffff40;background:#0e1a36;color:#fff;border-radius:11px}input[type=checkbox]{width:18px;accent-color:#88e5dd}input[type=range]{padding:0;accent-color:#88e5dd}.item{border-bottom:1px solid #ffffff25;padding:12px 0}.item:last-child{border:0}.bar{height:9px;border-radius:10px;background:#ffffff24;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#81e5d7,#b2a7ff)}.sidebar{display:none}.top{position:fixed;z-index:20;top:10px;left:12px;right:12px;border-radius:26px;padding:15px 19px;transition:padding .3s,border-radius .3s}.top h1{font-size:24px;font-weight:700;max-height:45px;overflow:hidden;transition:max-height .3s,opacity .3s}.top.collapsed{padding:8px 18px;border-radius:999px}.top.collapsed h1,.top.collapsed .subtitle{max-height:0;opacity:0;margin:0}.subtitle{max-height:25px;transition:all .3s}.main{padding:145px 14px 110px;max-width:1050px;margin:auto}.bottom{position:fixed;z-index:30;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;width:min(98%,550px);height:70px;border-radius:25px;display:flex;padding:7px;transform:translate3d(-50%,0,0) scale(1);transform-origin:center bottom;transition:transform .5s cubic-bezier(.2,1.4,.3,1)}.bottom.shrink{transform:translate3d(-50%,0,0) scale(.82)}.indicator{position:absolute;left:7px;top:7px;bottom:7px;width:calc((100% - 14px)/6);border-radius:20px;background:#ffffff29;transition:transform .4s cubic-bezier(.2,1.4,.3,1)}.nav{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:10px;color:#b9c6dc}.nav.active{color:#fff}.nav svg{width:19px;height:19px}.login{min-height:100vh;display:grid;place-items:center;padding:18px}.login .card{width:min(100%,440px);text-align:center}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{padding:10px 2px;border-radius:12px;background:#ffffff16;font-size:11px;text-align:center}.day.active{outline:1px solid #8ce9e3}.graph{height:120px;display:flex;align-items:end;gap:8px}.graph button{flex:1;font-size:10px}.graph .col{background:linear-gradient(#88e5dd,#7786cf);border-radius:8px 8px 2px 2px}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:100;background:#c5fff2;color:#10202b;padding:10px 16px;border-radius:13px;max-width:90%;font-size:13px}.overlay{position:fixed;inset:0;background:#000b;z-index:70;display:grid;place-items:center;padding:16px}.dialog{width:min(100%,480px);max-height:85vh;overflow:auto}.hide{display:none}.wide{grid-column:1/-1}@media(min-width:900px){.sidebar{display:flex;flex-direction:column;position:fixed;top:20px;left:20px;bottom:20px;width:235px;padding:20px;border-radius:26px;gap:6px}.side{padding:12px;border-radius:13px;text-align:left;display:flex;gap:12px;align-items:center}.side.active{background:#ffffff25}.main{margin-left:270px;margin-right:20px;padding-bottom:35px}.top{left:290px;right:20px}.bottom{display:none}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.columns>.card{margin:0}}@media(max-width:380px){.nav{font-size:9px}.nav svg{width:17px;height:17px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head><body data-theme="aurora"><div id="app"></div><div id="toast" class="toast hide" role="status"></div><script>
 'use strict';
 const CLIENT_ID='aeb4e6f0-7476-4386-86f5-7dc397381312',REDIRECT_URI='https://baluk16.github.io/life-hub-2/',STORAGE='lifehub-live-v1',DRIVE_SCOPE='Files.ReadWrite.AppFolder',DRIVE_FILE='lifehub-backup.json';
-const client=window.msal?new msal.PublicClientApplication({auth:{clientId:CLIENT_ID,authority:'https://login.microsoftonline.com/consumers',redirectUri:REDIRECT_URI,postLogoutRedirectUri:REDIRECT_URI,navigateToLoginRequestUrl:false},cache:{cacheLocation:'sessionStorage',storeAuthStateInCookie:false}}):null;
+const client=window.msal?new msal.PublicClientApplication({auth:{clientId:CLIENT_ID,authority:'https://login.microsoftonline.com/consumers',redirectUri:REDIRECT_URI,postLogoutRedirectUri:REDIRECT_URI,navigateToLoginRequestUrl:false},cache:{cacheLocation:'localStorage',storeAuthStateInCookie:false}}):null;
 const today=(n=0)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const week=()=>{const d=new Date(today()+'T12:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(x.getDate()+i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')})};
 const defaults=()=>({name:'Alex',theme:'aurora',glass:.12,language:'en',currency:'SGD',shifts:{},planner:[{id:1,date:today(),text:'Review priorities',done:false},{id:2,date:today(1),text:'Evening walk',done:false}],bills:[{id:3,name:'Mobile plan',amount:35,due:today(4),status:'pending'},{id:4,name:'Internet',amount:49.9,due:today(8),status:'paid'}],wellness:{Gym:{done:1,target:3},Yoga:{done:0,target:2},Studies:{done:2,target:5}},habits:[{id:5,name:'Drink water',done:false},{id:6,name:'Read 15 minutes',done:false}],commutes:[],rewardEvery:4,rewards:0,fxRate:3.45,otRate:18,allowance:8,baseSalary:2800,monthlyTarget:1200,archives:[],holidays:[],layout:['shifts','performance','planner','quote']});
@@ -40,39 +40,36 @@ function download(name,text,type){const url=URL.createObjectURL(new Blob([text],
 function exportICS(){const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const escapeICS=x=>String(x).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');const ev=state.planner.map(p=>{const x=new Date(p.date+'T12:00:00');x.setDate(x.getDate()+1);const end=x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0');return ['BEGIN:VEVENT','UID:lifehub-'+p.id+'@local','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+p.date.replace(/-/g,''),'DTEND;VALUE=DATE:'+end,'SUMMARY:'+escapeICS(p.text),'END:VEVENT'].join('\r\n')});download('lifehub-planner.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Life Hub//Personal OS//EN','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n')+'\r\n','text/calendar;charset=utf-8')}
 function exportCSV(){const cell=x=>'"'+(/^[=+@\-\t\r]/.test(String(x))?"'":'')+String(x??'').replace(/"/g,'""')+'"';const rows=[['Name','Amount','Currency','Status','Due Date'],...state.bills.map(b=>[b.name,b.amount,state.currency,b.status,b.due])];download('lifehub-bills.csv','\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
 async function copy(x){try{await navigator.clipboard.writeText(x);toast('Copied')}catch{toast('Clipboard permission unavailable')}}
-async function signin(){if(!client)return toast('Authentication library did not load. Check your connection.');try{authError='';await client.loginRedirect({scopes:['openid','profile'],prompt:'select_account'})}catch(e){authError='Microsoft sign-in could not start: '+(e.errorCode||e.message||'unknown error');render()}}
+async function signin(){if(!client)return toast('Authentication library did not load. Check your connection.');try{authError='';await client.loginRedirect({scopes:['openid','profile']})}catch(e){authError='Microsoft sign-in could not start: '+(e.errorCode||e.message||'unknown error');render()}}
 async function signout(){if(!client)return;try{await client.logoutRedirect({account,postLogoutRedirectUri:REDIRECT_URI})}catch(e){toast('Sign-out failed: '+(e.errorCode||'try again'))}}
 async function initializeAuth(){
-  if(!client){authError='MSAL.js did not load. Check internet access and reload.';authBusy=false;render();return}
-  let result=null;
-  try{
-    result=await client.handleRedirectPromise();
-    account=result?.account||client.getActiveAccount()||client.getAllAccounts()[0]||null;
-    if(account)client.setActiveAccount(account);
-  }catch(e){
-    authError='Authentication error: '+(e.errorCode||e.message||'unknown');
-    sessionStorage.removeItem('lifehub-pending-drive');
-    account=null;
-  }
-  authBusy=false;
-  render();
-  const pending=sessionStorage.getItem('lifehub-pending-drive');
-  if(pending&&account){
-    sessionStorage.removeItem('lifehub-pending-drive');
-    if(pending==='backup')backupDrive(true);
-    if(pending==='restore')restoreDrive();
-  }
+ if(!client){authError='MSAL.js did not load. Check internet access and reload.';authBusy=false;render();return}
+ try{
+  const result=await client.handleRedirectPromise();
+  account=result?.account||client.getActiveAccount()||client.getAllAccounts()[0]||null;
+  if(account)client.setActiveAccount(account);
+ }catch(e){
+  authError='Authentication error: '+(e.errorCode||e.message||'unknown');
+  sessionStorage.removeItem('lifehub-pending-drive');account=null;
+ }
+ authBusy=false;render();
+ const pending=sessionStorage.getItem('lifehub-pending-drive');
+ if(pending&&account){
+  sessionStorage.removeItem('lifehub-pending-drive');
+  if(pending==='backup')backupDrive(true);
+  if(pending==='restore')restoreDrive();
+ }
 }
 async function driveToken(operation){
-  if(!client||!account)throw Error('Please sign in to Microsoft first.');
-  const req={account,scopes:[DRIVE_SCOPE]};
-  try{return (await client.acquireTokenSilent(req)).accessToken}
-  catch(e){
-    if(!(e instanceof msal.InteractionRequiredAuthError)&&!['interaction_required','consent_required','login_required'].includes(e.errorCode))throw e;
-    sessionStorage.setItem('lifehub-pending-drive',operation);
-    await client.acquireTokenRedirect(req);
-    return null;
-  }
+ if(!client||!account)throw Error('Please sign in to Microsoft first.');
+ const req={account,scopes:[DRIVE_SCOPE]};
+ try{return (await client.acquireTokenSilent(req)).accessToken}
+ catch(e){
+  if(!(e instanceof msal.InteractionRequiredAuthError)&&!['interaction_required','consent_required','login_required'].includes(e.errorCode))throw e;
+  sessionStorage.setItem('lifehub-pending-drive',operation);
+  await client.acquireTokenRedirect(req);
+  return null;
+ }
 }
 async function graph(path,token,opts={}){const r=await fetch('https://graph.microsoft.com/v1.0'+path,{...opts,headers:{Authorization:'Bearer '+token,...(opts.headers||{})}});if(!r.ok){let msg='Graph HTTP '+r.status;try{msg=(await r.json()).error?.message||msg}catch{}const e=Error(msg);e.status=r.status;throw e}return r}
 async function backupDrive(resuming=false){if(driveBusy)return;if(!resuming&&!confirm('Save current Life Hub data to your OneDrive app folder? This replaces the previous cloud backup.'))return;driveBusy=true;try{toast('Connecting to OneDrive…');const token=await driveToken('backup');if(!token)return;await graph('/me/drive/special/approot',token);const body=JSON.stringify({app:'Life Hub',version:1,backedUpAt:new Date().toISOString(),data:state},null,2);if(new Blob([body]).size>4*1024*1024)throw Error('Backup is too large. Use local JSON export.');await graph('/me/drive/special/approot:/'+encodeURIComponent(DRIVE_FILE)+':/content',token,{method:'PUT',headers:{'Content-Type':'application/json'},body});toast('OneDrive backup saved successfully.')}catch(e){console.error(e);toast('OneDrive backup failed: '+(e.message||'Unknown error'))}finally{driveBusy=false}}
